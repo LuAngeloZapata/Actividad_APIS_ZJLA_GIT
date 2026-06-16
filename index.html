@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfil GitHub</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #0d1117;
+    color: white;
+    text-align: center;
+    padding: 40px;
+}
+
+input, button {
+    padding: 10px;
+    margin: 5px;
+}
+
+.card {
+    background: #161b22;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Buscar usuario GitHub</h1>
+
+<input type="text" id="user" placeholder="Usuario">
+<button onclick="buscar()">Buscar</button>
+
+<p id="error"></p>
+
+<div class="card" id="card">
+    <img id="avatar" width="100"><br>
+    <h2 id="name"></h2>
+    <p id="bio"></p>
+    <p>Repos: <span id="repos"></span></p>
+    <p>Seguidores: <span id="followers"></span></p>
+    <p>Siguiendo: <span id="following"></span></p>
+</div>
+
+<script>
+const TOKEN = 'const TOKEN = ghp_xxxxxxxxxxxxx'; 
+
+async function buscar() {
+    const username = document.getElementById("user").value;
+
+    const res = await fetch(`https://api.github.com/users/${username}`, {
+        headers: {
+            "Authorization": `Bearer ${TOKEN}`
+        }
+    });
+
+    if (!res.ok) {
+        document.getElementById("error").textContent = "Usuario no encontrado";
+        return;
+    }
+
+    const data = await res.json();
+
+    document.getElementById("card").style.display = "block";
+
+    document.getElementById("avatar").src = data.avatar_url;
+    document.getElementById("name").textContent = data.name ?? "Sin nombre";
+    document.getElementById("bio").textContent = data.bio ?? "Sin bio";
+    document.getElementById("repos").textContent = data.public_repos;
+    document.getElementById("followers").textContent = data.followers;
+    document.getElementById("following").textContent = data.following;
+}
+</script>
+
+</body>
+</html>
